@@ -1,0 +1,24 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database and local files
+db/
+*.db
+
+# Takeout imports
+takeout/
+
+# Reports/output
+reports/
+
+# Environment variables
+.env
+
+# OS-specific junk
+.DS_Store
+Thumbs.db

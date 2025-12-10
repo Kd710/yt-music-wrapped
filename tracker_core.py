@@ -18,8 +18,8 @@ import threading
 DB_PATH = Path("db/ytmusic.db")
 DB_PATH.parent.mkdir(exist_ok=True)
 
-SPOTIFY_CLIENT_ID = "dde1977cd8244f2798a3992b4679826b"
-SPOTIFY_CLIENT_SECRET = "b5ae42203c3e4b2c9bd66d5721352c74"
+SPOTIFY_CLIENT_ID = "YOUR_SPOTIFY_CLIENT_ID"
+SPOTIFY_CLIENT_SECRET = "YOUR_SPOTIFY_CLIENT_SECRET"
 ENABLE_SPOTIFY_LOOKUP = True  # set False to skip Spotify enrichment
 
 CACHE_PATH = Path("db/metadata_cache.json")
