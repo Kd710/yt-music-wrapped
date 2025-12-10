@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Wrapped {{ month }}</title>
+    <style>
+        body { font-family: Arial; background: #0d0d0d; color: white; margin: 40px; }
+        h1 { font-size: 40px; }
+        .section { margin-top: 40px; }
+        table { width: 100%; margin-top: 10px; border-collapse: collapse; }
+        td { padding: 8px; border-bottom: 1px solid #333; }
+        .label { color: #ccc; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Dashboard</a>
+        <a href="/wrapped/month?y=2025&m=11">Monthly Wrapped</a>
+        <a href="/wrapped/year?y=2025">Yearly Wrapped</a>
+    </div>
+    
+    <style>
+    .navbar {
+        background: #121212;
+        padding: 12px 20px;
+        display: flex;
+        gap: 20px;
+        border-bottom: 1px solid #333;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .navbar a {
+        color: #1DB954;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    
+    .navbar a:hover {
+        color: white;
+    }
+    </style>
+    
+
+<h1>📅 Monthly Wrapped — {{ month }}</h1>
+
+<p class="label">Total Minutes Listened:</p>
+<h2>{{ minutes }}</h2>
+
+<div class="section">
+    <h2>Top Songs</h2>
+    <table>
+    {% for s, c in songs %}
+        <tr><td>{{ s }}</td><td>{{ c }} plays</td></tr>
+    {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <h2>Top Artists</h2>
+    <table>
+    {% for a, c in artists %}
+        <tr><td>{{ a }}</td><td>{{ c }} plays</td></tr>
+    {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <h2>Top Albums</h2>
+    <table>
+    {% for al, c in albums %}
+        <tr><td>{{ al }}</td><td>{{ c }} plays</td></tr>
+    {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "YTM Tracker Sender",
+    "version": "1.0",
+    "description": "Send currently playing track on music.youtube.com to the local tracker",
+    "permissions": ["scripting", "activeTab"],
+    "host_permissions": ["https://music.youtube.com/*"],
+    "content_scripts": [
+      {
+        "matches": ["https://music.youtube.com/*"],
+        "js": ["content_script.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }
+  

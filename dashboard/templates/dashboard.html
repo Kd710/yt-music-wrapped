@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Music Wrapped</title>
+
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/wrapped.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<div class="navbar">
+    <a href="/">Dashboard</a>
+    <a href="/wrapped/month">Monthly Wrapped</a>
+    <a href="/wrapped/year">Yearly Wrapped</a>
+</div>
+
+<style>
+.navbar {
+    background: #121212;
+    padding: 12px 20px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar a {
+    color: #1DB954;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+.navbar a:hover { color: white; }
+</style>
+
+<!-- WRAPPED GENERATOR BOX -->
+<div class="wrapped-box">
+    <h2>Generate Wrapped</h2>
+
+    <!-- Monthly Wrapped -->
+    <form action="/wrapped/month" method="get" class="wrapped-form">
+        <label>Year:</label>
+        <select name="y">
+            {% for year in years %}
+            <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Month:</label>
+        <select name="m">
+            {% for m in range(1,13) %}
+            <option value="{{ "%02d"|format(m) }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">View Monthly Wrapped</button>
+    </form>
+
+    <!-- Yearly Wrapped -->
+    <form action="/wrapped/year" method="get" class="wrapped-form">
+        <label>Year:</label>
+        <select name="y">
+            {% for year in years %}
+            <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">View Yearly Wrapped</button>
+    </form>
+</div>
+
+<style>
+.wrapped-box {
+    background: #161616;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+.wrapped-form {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.wrapped-form select, .wrapped-form button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+}
+.wrapped-form select {
+    background: #222;
+    color: white;
+}
+.wrapped-form button {
+    background: #1DB954;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+.wrapped-form button:hover { background: white; }
+</style>
+
+<!-- HEADER -->
+<header class="header">
+    <h1>Your Music Dashboard</h1>
+    <p>Total Listening Time: <strong>{{ total_minutes }} minutes</strong></p>
+    <p>Total Plays: <strong>{{ total_plays }}</strong></p>
+    <p>Unique Songs: <strong>{{ unique_songs }}</strong></p>
+    <p>Unique Artists: <strong>{{ unique_artists }}</strong></p>
+    <p>Unique Albums: <strong>{{ unique_albums }}</strong></p>
+</header>
+
+<!-- TOP SONGS -->
+<section class="cards-section">
+    <h2>Top Songs</h2>
+    <div class="card-row">
+        {% for title, count in top_songs %}
+        <div class="card">
+            <h3>{{ title }}</h3>
+            <p>{{ count }} plays</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- TOP ARTISTS -->
+<section class="cards-section">
+    <h2>Top Artists</h2>
+    <div class="card-row">
+        {% for artist, count in top_artists %}
+        <div class="card">
+            <h3>{{ artist }}</h3>
+            <p>{{ count }} plays</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- TOP ALBUMS -->
+<section class="cards-section">
+    <h2>Top Albums</h2>
+    <div class="card-row">
+        {% for album, count in top_albums %}
+        <div class="card">
+            <h3>{{ album }}</h3>
+            <p>{{ count }} plays</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- LISTENING TREND -->
+<section class="charts">
+    <h2>Listening Trend</h2>
+    <div id="trendChart" class="chart-box"></div>
+</section>
+
+<script>
+    // safe JSON from backend
+    const months = JSON.parse('{{ monthly | map(attribute=0) | list | tojson | safe }}');
+    const values = JSON.parse('{{ monthly | map(attribute=1) | list | tojson | safe }}');
+
+    const trace = {
+        x: months,
+        y: values,
+        type: "scatter",
+        mode: "lines+markers",
+        line: { width: 3, color: "#1DB954" },
+        marker: { size: 8 }
+    };
+
+    const layout = {
+        margin: { t: 20 },
+        paper_bgcolor: "black",
+        plot_bgcolor: "black",
+        font: { color: "white" }
+    };
+
+    Plotly.newPlot("trendChart", [trace], layout);
+</script>
+
+   
+
+</body>
+</html>
